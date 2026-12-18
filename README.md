@@ -5,16 +5,24 @@
 ### 第一次設定
 1. 在 GitHub 頁面按 **Code → Download ZIP**，解壓縮到**英文路徑**，例如 `C:\discord-bot`（路徑有中文的話，開機自動啟動可能會失敗）。
 2. 把 `config.example.json` 複製一份並改名為 `config.json`，用記事本打開，填入 Bot Token 跟回報頻道 ID。`config.json` 不會被上傳到 GitHub。
-3. 雙擊 `start_minimized.vbs`，bot 會在最小化的視窗中啟動，工作列上會出現「Discord Bot」。第一次啟動時會自動在資料夾裡建立 `.venv`，並安裝需要的套件，這些套件和電腦上其他程式（例如 open-webui）的套件是分開的，不會互相影響。
+3. 雙擊 `start_bot.vbs`。bot 會在背景執行，不會出現任何視窗，右下角系統匣會多一個藍色圓形圖示，右下角綠點表示執行中，灰點表示已停止。
+   - 第一次啟動時會自動在資料夾裡建立 `.venv` 並安裝套件，大約需要一兩分鐘才會看到圖示。這些套件和電腦上其他程式（例如 open-webui）是分開的，不會互相影響。
+
+### 系統匣圖示（在圖示上按右鍵）
+- **開啟記錄檔**：查看 bot 的輸出與錯誤訊息（`bot.log`）。
+- **重新啟動 bot**
+- **結束 bot**
+
+如果圖示被收進「^」裡，可以把它拖到工作列上，之後就會一直顯示。
 
 ### 開機自動啟動
-- 雙擊 `install_autostart.bat`，之後每次登入 Windows，bot 都會自動以最小化的方式啟動。
+- 雙擊 `install_autostart.bat`，之後每次登入 Windows，bot 都會自動在背景啟動。
 - 想取消的話，雙擊 `uninstall_autostart.bat`。
 
 ### 其他
 - bot 當掉或斷線時，15 秒後會自動重新啟動。
-- 要關閉 bot，把工作列上的「Discord Bot」視窗打開，然後關掉它。
 - 侍寢時數存在資料夾裡的 `loyalty.json`。
+- 安裝套件失敗時會跳出提示，詳細原因寫在 `setup.log`。
 
 ## 用 GitHub Actions 運行（已停用自動排程）
 目前只能在 Actions 頁面手動按 Run workflow。如果要恢復 24 小時運行，把 `.github/workflows/bot.yml` 中 `schedule` 那兩行前面的 `#` 拿掉，並在 Secrets 設定 `DISCORD_TOKEN`。注意：GitHub 條款不允許把 Actions 當作一般主機使用。

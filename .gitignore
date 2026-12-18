@@ -2,3 +2,6 @@ config.json
 __pycache__/
 *.pyc
 .venv/
+bot.log
+bot.old.log
+setup.log
