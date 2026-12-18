@@ -1,17 +1,22 @@
-# Discord Bot：用 GitHub Actions 運行
+# Discord Bot
 
-## 一次性設定
-1. 在 GitHub 建立新的 **Public** repo（Private repo 每月只有 2000 分鐘免費額度，不夠 24 小時運行）。
-2. 把這個資料夾的所有檔案上傳（包含 `.github/workflows/bot.yml`）。**不要**上傳 `config.json`。
-3. repo → Settings → Secrets and variables → Actions：
-   - **Secrets** 分頁 → New repository secret：名稱 `DISCORD_TOKEN`，值填重設後的新 Bot Token。
-   - **Variables** 分頁 → New repository variable：名稱 `REPORT_CHANNEL_ID`，值填回報頻道 ID。
-4. repo → Actions 分頁 → 若提示要啟用就按啟用 → 左側選「Run Discord bot」→ Run workflow。
+## 在自己的 Windows 電腦上運行（目前使用這個方式）
 
-## 運作方式
-- 每輪約 5 小時 50 分，結束時把 `loyalty.json`（侍寢時數）存回 repo。
-- 每小時會排一輪在後面，上一輪結束後自動接手，中間大約離線 1～2 分鐘。
-- 換輪時正在語音中的人，那一段時間不會被記錄。
+### 第一次設定
+1. 在 GitHub 頁面按 **Code → Download ZIP**，解壓縮到**英文路徑**，例如 `C:\discord-bot`（路徑有中文的話，開機自動啟動可能會失敗）。
+2. 把 `config.example.json` 複製一份並改名為 `config.json`，用記事本打開，填入 Bot Token 跟回報頻道 ID。`config.json` 不會被上傳到 GitHub。
+3. 安裝套件：在資料夾中開啟命令視窗，執行 `py -m pip install -r requirements.txt`。
+4. 雙擊 `start_minimized.vbs`，bot 會在最小化的視窗中啟動，工作列上會出現「Discord Bot」。
 
-## 本機執行
-`config.example.json` 複製成 `config.json` 填入 Token，或設定 `DISCORD_TOKEN` 環境變數，然後 `python main.py`。
+### 開機自動啟動
+- 雙擊 `install_autostart.bat`，之後每次登入 Windows，bot 都會自動以最小化的方式啟動。
+- 想取消的話，雙擊 `uninstall_autostart.bat`。
+
+### 其他
+- bot 當掉或斷線時，15 秒後會自動重新啟動。
+- 要關閉 bot，把工作列上的「Discord Bot」視窗打開，然後關掉它。
+- 侍寢時數存在資料夾裡的 `loyalty.json`。
+
+## 用 GitHub Actions 運行（已停用自動排程）
+目前只能在 Actions 頁面手動按 Run workflow。如果要恢復 24 小時運行，把 `.github/workflows/bot.yml` 中 `schedule` 那兩行前面的 `#` 拿掉，並在 Secrets 設定 `DISCORD_TOKEN`。注意：GitHub 條款不允許把 Actions 當作一般主機使用。
+**不要同時在電腦和 GitHub 上運行，否則 bot 會重複回覆。**

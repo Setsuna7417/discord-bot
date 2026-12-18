@@ -1,9 +1,10 @@
 name: Run Discord bot
 
 on:
-  workflow_dispatch:        # 可在 Actions 頁面手動啟動
-  schedule:
-    - cron: "0 * * * *"     # 每小時排一次隊，確保上一輪結束後自動接手
+  workflow_dispatch:        # 只能手動啟動（已改在自己電腦運行，不再自動排程）
+  # 若要恢復 24 小時自動運行，把下面兩行前面的 # 拿掉
+  # schedule:
+  #   - cron: "0 * * * *"
 
 # 同一時間只跑一個 bot；新的一輪會排隊等舊的結束，不會中斷舊的
 concurrency:
