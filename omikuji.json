@@ -7,10 +7,1396 @@
     "explanation": "運氣亨通，萬事順利，適合開始新事物。"
   },
   {
-    "id": 89,
+    "id": 2,
     "fortune": "小吉",
     "poem_jp": "葉はそっと落ちる",
     "poem_zh": "葉子輕輕落下",
     "explanation": "小事順利，保持平常心。"
+  },
+  {
+    "id": 3,
+    "fortune": "大吉",
+    "poem_jp": "桜咲く道に春の風",
+    "poem_zh": "櫻花盛開的路上吹著春風",
+    "explanation": "好運當頭，所到之處皆有助力，放手去做吧。"
+  },
+  {
+    "id": 4,
+    "fortune": "大吉",
+    "poem_jp": "満月の光は遠くまで届く",
+    "poem_zh": "滿月的光芒照得很遠",
+    "explanation": "名聲與努力將被看見，貴人自然靠近。"
+  },
+  {
+    "id": 5,
+    "fortune": "大吉",
+    "poem_jp": "鶴は千年の空を舞う",
+    "poem_zh": "仙鶴在千年的天空中飛舞",
+    "explanation": "健康長壽，家運昌隆，心願可成。"
+  },
+  {
+    "id": 6,
+    "fortune": "大吉",
+    "poem_jp": "朝露に虹の橋かかる",
+    "poem_zh": "朝露之上架起彩虹橋",
+    "explanation": "意想不到的好消息將至，把握機會。"
+  },
+  {
+    "id": 7,
+    "fortune": "大吉",
+    "poem_jp": "富士の頂に初日さす",
+    "poem_zh": "初升的太陽照在富士山頂",
+    "explanation": "目標終將達成，堅持就是勝利。"
+  },
+  {
+    "id": 8,
+    "fortune": "大吉",
+    "poem_jp": "風に乗りて帆は進む",
+    "poem_zh": "乘著風，船帆向前",
+    "explanation": "順勢而為，事事如意，宜出遠門。"
+  },
+  {
+    "id": 9,
+    "fortune": "大吉",
+    "poem_jp": "千の花が一度に開く",
+    "poem_zh": "千朵花同時綻放",
+    "explanation": "多年耕耘終於收穫，喜事連連。"
+  },
+  {
+    "id": 10,
+    "fortune": "大吉",
+    "poem_jp": "金の稲穂が頭を垂れる",
+    "poem_zh": "金色稻穗低垂",
+    "explanation": "豐收之年，財運亨通，謙虛更添福。"
+  },
+  {
+    "id": 11,
+    "fortune": "大吉",
+    "poem_jp": "鯉は滝を登りて龍となる",
+    "poem_zh": "鯉魚躍上瀑布化為龍",
+    "explanation": "突破困境，一舉成功，升遷有望。"
+  },
+  {
+    "id": 12,
+    "fortune": "大吉",
+    "poem_jp": "春の野に笑い声満つ",
+    "poem_zh": "春天的原野充滿笑聲",
+    "explanation": "人緣極佳，家庭和樂，朋友相助。"
+  },
+  {
+    "id": 13,
+    "fortune": "大吉",
+    "poem_jp": "晴れ渡る空に雲ひとつなし",
+    "poem_zh": "晴朗天空萬里無雲",
+    "explanation": "煩惱消散，心境開闊，諸事順遂。"
+  },
+  {
+    "id": 14,
+    "fortune": "大吉",
+    "poem_jp": "松の緑は永遠に",
+    "poem_zh": "松樹的翠綠永恆不變",
+    "explanation": "穩定長久，感情堅定，基礎穩固。"
+  },
+  {
+    "id": 15,
+    "fortune": "大吉",
+    "poem_jp": "天の川に願い届く",
+    "poem_zh": "願望傳到了銀河",
+    "explanation": "長久的心願即將實現，保持信心。"
+  },
+  {
+    "id": 16,
+    "fortune": "大吉",
+    "poem_jp": "宝船が港に着く",
+    "poem_zh": "寶船抵達港口",
+    "explanation": "財運大好，意外之財，但勿揮霍。"
+  },
+  {
+    "id": 17,
+    "fortune": "大吉",
+    "poem_jp": "山桜の下で再び会う",
+    "poem_zh": "在山櫻樹下再次相逢",
+    "explanation": "久別重逢，舊緣復燃，人際圓滿。"
+  },
+  {
+    "id": 18,
+    "fortune": "大吉",
+    "poem_jp": "扇を開けば福来る",
+    "poem_zh": "打開扇子福氣就來",
+    "explanation": "事業擴展，前途寬廣，越走越順。"
+  },
+  {
+    "id": 19,
+    "fortune": "大吉",
+    "poem_jp": "若竹はまっすぐ天へ",
+    "poem_zh": "嫩竹筆直地伸向天空",
+    "explanation": "成長迅速，學業進步，正直帶來好運。"
+  },
+  {
+    "id": 20,
+    "fortune": "大吉",
+    "poem_jp": "雪解けの水は田を潤す",
+    "poem_zh": "融雪之水滋潤田地",
+    "explanation": "困難過去，好時機來臨，宜播種計畫。"
+  },
+  {
+    "id": 21,
+    "fortune": "大吉",
+    "poem_jp": "灯火が千里を照らす",
+    "poem_zh": "燈火照亮千里",
+    "explanation": "智慧明亮，判斷正確，可做重要決定。"
+  },
+  {
+    "id": 22,
+    "fortune": "大吉",
+    "poem_jp": "鳳凰は東の空に舞う",
+    "poem_zh": "鳳凰在東方天空飛舞",
+    "explanation": "大吉大利，貴人提攜，名利雙收。"
+  },
+  {
+    "id": 23,
+    "fortune": "大吉",
+    "poem_jp": "梅の香は遠くまで漂う",
+    "poem_zh": "梅花香氣飄得很遠",
+    "explanation": "好名聲遠播，努力被肯定。"
+  },
+  {
+    "id": 24,
+    "fortune": "大吉",
+    "poem_jp": "海は凪ぎ舟は軽し",
+    "poem_zh": "海面平靜，船行輕快",
+    "explanation": "旅行平安，交易順利，事半功倍。"
+  },
+  {
+    "id": 25,
+    "fortune": "吉",
+    "poem_jp": "川の流れは絶えず",
+    "poem_zh": "河水奔流不息",
+    "explanation": "持續努力，好運自然累積。"
+  },
+  {
+    "id": 26,
+    "fortune": "吉",
+    "poem_jp": "小鳥は朝に歌う",
+    "poem_zh": "小鳥在早晨歌唱",
+    "explanation": "早起有好事，心情開朗運勢就好。"
+  },
+  {
+    "id": 27,
+    "fortune": "吉",
+    "poem_jp": "紅葉は山を染める",
+    "poem_zh": "紅葉染紅了山",
+    "explanation": "成熟的時期，過去的努力開始有成果。"
+  },
+  {
+    "id": 28,
+    "fortune": "吉",
+    "poem_jp": "静かな湖に月浮かぶ",
+    "poem_zh": "靜謐湖面浮著月亮",
+    "explanation": "心平氣和，自有好運降臨。"
+  },
+  {
+    "id": 29,
+    "fortune": "吉",
+    "poem_jp": "野の花も陽を浴びる",
+    "poem_zh": "野花也沐浴著陽光",
+    "explanation": "不論身處何處都有機會，別小看自己。"
+  },
+  {
+    "id": 30,
+    "fortune": "吉",
+    "poem_jp": "新しき靴で歩き出す",
+    "poem_zh": "穿著新鞋邁步出發",
+    "explanation": "適合新開始，換個環境會帶來好運。"
+  },
+  {
+    "id": 31,
+    "fortune": "吉",
+    "poem_jp": "燕は古巣に帰る",
+    "poem_zh": "燕子回到舊巢",
+    "explanation": "回歸初心，家中有喜，舊友來訪。"
+  },
+  {
+    "id": 32,
+    "fortune": "吉",
+    "poem_jp": "窓を開ければ風薫る",
+    "poem_zh": "打開窗戶，清風送香",
+    "explanation": "保持開放的心，好消息會自己進來。"
+  },
+  {
+    "id": 33,
+    "fortune": "吉",
+    "poem_jp": "蛍の光は夏の夜を飾る",
+    "poem_zh": "螢火點綴夏夜",
+    "explanation": "小小的努力也能發光，持之以恆。"
+  },
+  {
+    "id": 34,
+    "fortune": "吉",
+    "poem_jp": "茶の香りに心安らぐ",
+    "poem_zh": "茶香令人心安",
+    "explanation": "平穩安康，適合休息與整理思緒。"
+  },
+  {
+    "id": 35,
+    "fortune": "吉",
+    "poem_jp": "星を数えて夢を見る",
+    "poem_zh": "數著星星做夢",
+    "explanation": "懷抱夢想，方向正確，慢慢前進即可。"
+  },
+  {
+    "id": 36,
+    "fortune": "吉",
+    "poem_jp": "橋を渡れば向こう岸",
+    "poem_zh": "過了橋就是彼岸",
+    "explanation": "眼前的難關即將跨越，不要回頭。"
+  },
+  {
+    "id": 37,
+    "fortune": "吉",
+    "poem_jp": "稲妻の後に恵みの雨",
+    "poem_zh": "閃電之後是甘霖",
+    "explanation": "一時的驚嚇後會迎來好結果。"
+  },
+  {
+    "id": 38,
+    "fortune": "吉",
+    "poem_jp": "筆を執れば言葉あふれる",
+    "poem_zh": "提起筆話語便湧出",
+    "explanation": "靈感豐富，適合創作與表達心意。"
+  },
+  {
+    "id": 39,
+    "fortune": "吉",
+    "poem_jp": "春雨は静かに芽を育てる",
+    "poem_zh": "春雨靜靜滋養新芽",
+    "explanation": "耐心等待，成長正在悄悄發生。"
+  },
+  {
+    "id": 40,
+    "fortune": "吉",
+    "poem_jp": "朝の鐘が遠く響く",
+    "poem_zh": "晨鐘遠遠迴響",
+    "explanation": "好消息從遠方傳來，宜聯絡舊識。"
+  },
+  {
+    "id": 41,
+    "fortune": "吉",
+    "poem_jp": "白き雲は自由に流る",
+    "poem_zh": "白雲自由飄流",
+    "explanation": "心胸放寬，隨緣而行，自然順利。"
+  },
+  {
+    "id": 42,
+    "fortune": "吉",
+    "poem_jp": "菜の花畑に蝶が舞う",
+    "poem_zh": "油菜花田裡蝴蝶飛舞",
+    "explanation": "戀愛運佳，人際和諧，生活多彩。"
+  },
+  {
+    "id": 43,
+    "fortune": "吉",
+    "poem_jp": "井戸の水は澄みて冷たし",
+    "poem_zh": "井水清澈冰涼",
+    "explanation": "內心清明，判斷不受干擾，事情順利。"
+  },
+  {
+    "id": 44,
+    "fortune": "吉",
+    "poem_jp": "夕焼けは明日の晴れを告ぐ",
+    "poem_zh": "晚霞預告明日晴天",
+    "explanation": "明天會更好，今天的辛苦有回報。"
+  },
+  {
+    "id": 45,
+    "fortune": "吉",
+    "poem_jp": "竹林に涼しき風吹く",
+    "poem_zh": "竹林吹來涼風",
+    "explanation": "煩躁將去，冷靜面對便能解決問題。"
+  },
+  {
+    "id": 46,
+    "fortune": "吉",
+    "poem_jp": "秋の月は誰をも照らす",
+    "poem_zh": "秋月照耀著每一個人",
+    "explanation": "公平得到回報，人際關係良好。"
+  },
+  {
+    "id": 47,
+    "fortune": "吉",
+    "poem_jp": "石の上にも三年",
+    "poem_zh": "在石頭上也要坐三年",
+    "explanation": "堅持就有成果，不要輕易放棄。"
+  },
+  {
+    "id": 48,
+    "fortune": "吉",
+    "poem_jp": "小舟も波に乗れば速し",
+    "poem_zh": "小船乘浪也很快",
+    "explanation": "順勢而行，小力量也能做大事。"
+  },
+  {
+    "id": 49,
+    "fortune": "吉",
+    "poem_jp": "縁側で猫が眠る",
+    "poem_zh": "貓在簷廊下睡覺",
+    "explanation": "家中平安，悠閒自在，福氣在日常。"
+  },
+  {
+    "id": 50,
+    "fortune": "吉",
+    "poem_jp": "笛の音は山を越ゆ",
+    "poem_zh": "笛聲越過群山",
+    "explanation": "努力會被遠方的人看見，機會將至。"
+  },
+  {
+    "id": 51,
+    "fortune": "吉",
+    "poem_jp": "苗は日ごとに伸びる",
+    "poem_zh": "秧苗一天天長高",
+    "explanation": "穩定成長，學習與工作都有進步。"
+  },
+  {
+    "id": 52,
+    "fortune": "吉",
+    "poem_jp": "雁の列は乱れず",
+    "poem_zh": "雁群隊伍不亂",
+    "explanation": "團隊合作順利，跟隨正確的領導。"
+  },
+  {
+    "id": 53,
+    "fortune": "吉",
+    "poem_jp": "古き寺に花の雨",
+    "poem_zh": "古寺中花瓣如雨",
+    "explanation": "心靈平靜，祈願可成，宜參拜。"
+  },
+  {
+    "id": 54,
+    "fortune": "吉",
+    "poem_jp": "虹の下に宝あり",
+    "poem_zh": "彩虹下藏有寶藏",
+    "explanation": "尋找機會的過程本身就是收穫。"
+  },
+  {
+    "id": 55,
+    "fortune": "中吉",
+    "poem_jp": "山道は曲がれど頂へ続く",
+    "poem_zh": "山路雖彎卻通往山頂",
+    "explanation": "過程曲折但方向正確，繼續前進。"
+  },
+  {
+    "id": 56,
+    "fortune": "中吉",
+    "poem_jp": "月は満ちる途中にある",
+    "poem_zh": "月亮正在漸漸圓滿",
+    "explanation": "事情正在好轉，再多一點耐心。"
+  },
+  {
+    "id": 57,
+    "fortune": "中吉",
+    "poem_jp": "蕾はやがて花となる",
+    "poem_zh": "花苞終將綻放",
+    "explanation": "時機未到，但成果可期。"
+  },
+  {
+    "id": 58,
+    "fortune": "中吉",
+    "poem_jp": "夏の雲は高く湧く",
+    "poem_zh": "夏日雲朵高高湧起",
+    "explanation": "氣勢旺盛，適合積極行動。"
+  },
+  {
+    "id": 59,
+    "fortune": "中吉",
+    "poem_jp": "渡り鳥は道を知る",
+    "poem_zh": "候鳥知道回家的路",
+    "explanation": "相信直覺，不會迷失方向。"
+  },
+  {
+    "id": 60,
+    "fortune": "中吉",
+    "poem_jp": "冬の木は春を待つ",
+    "poem_zh": "冬天的樹等待春天",
+    "explanation": "蓄積實力，好運即將來臨。"
+  },
+  {
+    "id": 61,
+    "fortune": "中吉",
+    "poem_jp": "小川は海へ向かう",
+    "poem_zh": "小溪流向大海",
+    "explanation": "小小的努力會匯成大成果。"
+  },
+  {
+    "id": 62,
+    "fortune": "中吉",
+    "poem_jp": "朝顔は日ごとに咲く",
+    "poem_zh": "牽牛花每天綻放",
+    "explanation": "每天都有小確幸，珍惜當下。"
+  },
+  {
+    "id": 63,
+    "fortune": "中吉",
+    "poem_jp": "霧の向こうに町あかり",
+    "poem_zh": "霧的另一端有城鎮燈火",
+    "explanation": "目標就在前方，不要被迷惑。"
+  },
+  {
+    "id": 64,
+    "fortune": "中吉",
+    "poem_jp": "炭火は静かに燃え続く",
+    "poem_zh": "炭火靜靜燃燒不熄",
+    "explanation": "熱情穩定持久，感情細水長流。"
+  },
+  {
+    "id": 65,
+    "fortune": "中吉",
+    "poem_jp": "鈴の音に福が寄る",
+    "poem_zh": "鈴聲招來福氣",
+    "explanation": "心情愉快便能吸引好運。"
+  },
+  {
+    "id": 66,
+    "fortune": "中吉",
+    "poem_jp": "田植えの歌が村に響く",
+    "poem_zh": "插秧歌響徹村莊",
+    "explanation": "與人合作得益，團結就是力量。"
+  },
+  {
+    "id": 67,
+    "fortune": "中吉",
+    "poem_jp": "すすき野に月が昇る",
+    "poem_zh": "芒草原上明月升起",
+    "explanation": "寧靜中有收穫，適合沉澱反省。"
+  },
+  {
+    "id": 68,
+    "fortune": "中吉",
+    "poem_jp": "港の灯は船を待つ",
+    "poem_zh": "港口燈火等待船隻",
+    "explanation": "有人在等你，珍惜身邊的人。"
+  },
+  {
+    "id": 69,
+    "fortune": "中吉",
+    "poem_jp": "千里の道も一歩から",
+    "poem_zh": "千里之路始於一步",
+    "explanation": "從小事做起，終能達成大目標。"
+  },
+  {
+    "id": 70,
+    "fortune": "中吉",
+    "poem_jp": "雨上がりの土は香る",
+    "poem_zh": "雨後泥土散發香氣",
+    "explanation": "困難過後會有新的收穫。"
+  },
+  {
+    "id": 71,
+    "fortune": "中吉",
+    "poem_jp": "風鈴が夏を告げる",
+    "poem_zh": "風鈴宣告夏天到來",
+    "explanation": "新的季節帶來新的機會。"
+  },
+  {
+    "id": 72,
+    "fortune": "中吉",
+    "poem_jp": "紙の鶴に願いを込む",
+    "poem_zh": "將願望寄託於紙鶴",
+    "explanation": "誠心祈願，願望會慢慢成形。"
+  },
+  {
+    "id": 73,
+    "fortune": "中吉",
+    "poem_jp": "雲間から光が差す",
+    "poem_zh": "陽光從雲縫中灑落",
+    "explanation": "轉機出現，留意身邊的機會。"
+  },
+  {
+    "id": 74,
+    "fortune": "中吉",
+    "poem_jp": "並木道を二人で歩く",
+    "poem_zh": "兩人走在林蔭道上",
+    "explanation": "戀愛運不錯，適合約會與交心。"
+  },
+  {
+    "id": 75,
+    "fortune": "中吉",
+    "poem_jp": "囲炉裏の火を囲む夜",
+    "poem_zh": "圍著地爐火的夜晚",
+    "explanation": "家人團聚，溫暖安心，家運平順。"
+  },
+  {
+    "id": 76,
+    "fortune": "中吉",
+    "poem_jp": "潮は満ちて舟浮かぶ",
+    "poem_zh": "潮水漲起，船隻浮起",
+    "explanation": "時機漸成熟，準備好就能出發。"
+  },
+  {
+    "id": 77,
+    "fortune": "中吉",
+    "poem_jp": "柿の実は秋に熟す",
+    "poem_zh": "柿子在秋天成熟",
+    "explanation": "凡事有時，該等的就等。"
+  },
+  {
+    "id": 78,
+    "fortune": "中吉",
+    "poem_jp": "雀は群れて楽しげに",
+    "poem_zh": "麻雀成群快樂嬉戲",
+    "explanation": "朋友運佳，多參加聚會有益。"
+  },
+  {
+    "id": 79,
+    "fortune": "中吉",
+    "poem_jp": "谷の水は岩を穿つ",
+    "poem_zh": "谷中流水能穿透岩石",
+    "explanation": "水滴石穿，持續努力必有成果。"
+  },
+  {
+    "id": 80,
+    "fortune": "中吉",
+    "poem_jp": "春を待つ梅のつぼみ",
+    "poem_zh": "等待春天的梅花苞",
+    "explanation": "好事將近，保持期待。"
+  },
+  {
+    "id": 81,
+    "fortune": "中吉",
+    "poem_jp": "灯籠流しに想いを託す",
+    "poem_zh": "將思念寄託於放流燈籠",
+    "explanation": "放下過去，心情輕鬆後運勢回升。"
+  },
+  {
+    "id": 82,
+    "fortune": "中吉",
+    "poem_jp": "赤とんぼが空を飛ぶ",
+    "poem_zh": "紅蜻蜓在空中飛翔",
+    "explanation": "心情悠閒，小有收穫。"
+  },
+  {
+    "id": 83,
+    "fortune": "中吉",
+    "poem_jp": "雪の朝に足跡ひとつ",
+    "poem_zh": "雪晨裡一行足跡",
+    "explanation": "走出自己的路，勇敢做第一個。"
+  },
+  {
+    "id": 84,
+    "fortune": "小吉",
+    "poem_jp": "小さき花も春を知る",
+    "poem_zh": "小花也懂得春天",
+    "explanation": "平凡中有小幸福，知足常樂。"
+  },
+  {
+    "id": 85,
+    "fortune": "小吉",
+    "poem_jp": "木漏れ日は優しく揺れる",
+    "poem_zh": "樹葉間的陽光溫柔搖曳",
+    "explanation": "生活平穩，小事順心。"
+  },
+  {
+    "id": 86,
+    "fortune": "小吉",
+    "poem_jp": "水たまりに空映る",
+    "poem_zh": "水窪倒映著天空",
+    "explanation": "小地方也藏著大世界，留心細節。"
+  },
+  {
+    "id": 87,
+    "fortune": "小吉",
+    "poem_jp": "ひと粒の種を蒔く",
+    "poem_zh": "播下一粒種子",
+    "explanation": "現在的小努力會在未來開花。"
+  },
+  {
+    "id": 88,
+    "fortune": "小吉",
+    "poem_jp": "猫の手も借りたし",
+    "poem_zh": "忙到連貓的手都想借",
+    "explanation": "忙碌但充實，記得適度休息。"
+  },
+  {
+    "id": 89,
+    "fortune": "小吉",
+    "poem_jp": "飴玉ひとつの幸せ",
+    "poem_zh": "一顆糖果的幸福",
+    "explanation": "小確幸就在身邊，懂得感恩。"
+  },
+  {
+    "id": 90,
+    "fortune": "小吉",
+    "poem_jp": "夕立のあと涼しき風",
+    "poem_zh": "午後雷雨後的涼風",
+    "explanation": "小麻煩過去後會感到輕鬆。"
+  },
+  {
+    "id": 91,
+    "fortune": "小吉",
+    "poem_jp": "古き手紙を読み返す",
+    "poem_zh": "重讀舊信",
+    "explanation": "回顧過去能得到啟發。"
+  },
+  {
+    "id": 92,
+    "fortune": "小吉",
+    "poem_jp": "路地裏に花ひとつ",
+    "poem_zh": "小巷裡一朵花",
+    "explanation": "在意想不到的地方發現美好。"
+  },
+  {
+    "id": 93,
+    "fortune": "小吉",
+    "poem_jp": "朝のパンの香ばしさ",
+    "poem_zh": "早晨麵包的香氣",
+    "explanation": "日常平安就是福，健康運佳。"
+  },
+  {
+    "id": 94,
+    "fortune": "小吉",
+    "poem_jp": "風に揺れる洗濯物",
+    "poem_zh": "隨風搖曳的晾衣",
+    "explanation": "生活規律，家事順利，心情清爽。"
+  },
+  {
+    "id": 95,
+    "fortune": "小吉",
+    "poem_jp": "蝸牛ゆっくり進む",
+    "poem_zh": "蝸牛慢慢前進",
+    "explanation": "慢慢來也沒關係，穩定最重要。"
+  },
+  {
+    "id": 96,
+    "fortune": "小吉",
+    "poem_jp": "竹とんぼ空へ舞う",
+    "poem_zh": "竹蜻蜓飛向天空",
+    "explanation": "童心帶來好運，放輕鬆享受。"
+  },
+  {
+    "id": 97,
+    "fortune": "小吉",
+    "poem_jp": "月見団子を分け合う",
+    "poem_zh": "分享賞月糰子",
+    "explanation": "與人分享，福氣加倍。"
+  },
+  {
+    "id": 98,
+    "fortune": "小吉",
+    "poem_jp": "小石を拾いて帰る",
+    "poem_zh": "撿起小石頭回家",
+    "explanation": "小收穫也值得珍惜。"
+  },
+  {
+    "id": 99,
+    "fortune": "小吉",
+    "poem_jp": "障子越しの柔らかき光",
+    "poem_zh": "透過紙門的柔和光線",
+    "explanation": "溫和處事，人際和順。"
+  },
+  {
+    "id": 100,
+    "fortune": "小吉",
+    "poem_jp": "枯れ葉の下に新芽あり",
+    "poem_zh": "枯葉下有新芽",
+    "explanation": "看似結束其實是新的開始。"
+  },
+  {
+    "id": 101,
+    "fortune": "小吉",
+    "poem_jp": "草笛の音は素朴なり",
+    "poem_zh": "草笛聲音樸素",
+    "explanation": "簡單樸實的方式最有效。"
+  },
+  {
+    "id": 102,
+    "fortune": "小吉",
+    "poem_jp": "縁日の金魚すくい",
+    "poem_zh": "廟會撈金魚",
+    "explanation": "小試身手有收穫，勿貪多。"
+  },
+  {
+    "id": 103,
+    "fortune": "小吉",
+    "poem_jp": "ひと休みして茶を飲む",
+    "poem_zh": "休息一下喝杯茶",
+    "explanation": "休息是為了走更遠的路。"
+  },
+  {
+    "id": 104,
+    "fortune": "小吉",
+    "poem_jp": "傘をさして雨を聞く",
+    "poem_zh": "撐著傘聽雨聲",
+    "explanation": "雖有小雨，但有準備便無礙。"
+  },
+  {
+    "id": 105,
+    "fortune": "小吉",
+    "poem_jp": "小道に咲くたんぽぽ",
+    "poem_zh": "小路上盛開的蒲公英",
+    "explanation": "堅強樂觀，隨遇而安。"
+  },
+  {
+    "id": 106,
+    "fortune": "小吉",
+    "poem_jp": "夜明け前の静けさ",
+    "poem_zh": "黎明前的寧靜",
+    "explanation": "再等一下，光明就要到來。"
+  },
+  {
+    "id": 107,
+    "fortune": "小吉",
+    "poem_jp": "一輪挿しの椿",
+    "poem_zh": "一枝插瓶的山茶花",
+    "explanation": "專注一件事，效果最好。"
+  },
+  {
+    "id": 108,
+    "fortune": "小吉",
+    "poem_jp": "手のひらに桜ひとひら",
+    "poem_zh": "掌心落下一片櫻瓣",
+    "explanation": "小小的緣分值得珍惜。"
+  },
+  {
+    "id": 109,
+    "fortune": "小吉",
+    "poem_jp": "秋風に稲穂揺れる",
+    "poem_zh": "秋風中稻穗搖曳",
+    "explanation": "收穫將近，但還需照料。"
+  },
+  {
+    "id": 110,
+    "fortune": "小吉",
+    "poem_jp": "川辺の石を跳ねる水",
+    "poem_zh": "在河邊石頭上跳躍的水",
+    "explanation": "輕快行動，小事可成。"
+  },
+  {
+    "id": 111,
+    "fortune": "小吉",
+    "poem_jp": "押し花に夏を閉じ込む",
+    "poem_zh": "將夏天封存在壓花裡",
+    "explanation": "美好回憶給你力量。"
+  },
+  {
+    "id": 112,
+    "fortune": "小吉",
+    "poem_jp": "ろうそくの灯ひとつ",
+    "poem_zh": "一盞燭光",
+    "explanation": "微光也能照亮黑暗，不要灰心。"
+  },
+  {
+    "id": 113,
+    "fortune": "末吉",
+    "poem_jp": "冬の夜は長けれど",
+    "poem_zh": "冬夜雖然漫長",
+    "explanation": "現在辛苦，但春天終會來臨。"
+  },
+  {
+    "id": 114,
+    "fortune": "末吉",
+    "poem_jp": "雲に隠れた月を待つ",
+    "poem_zh": "等待被雲遮住的月亮",
+    "explanation": "好運暫時看不見，耐心等候。"
+  },
+  {
+    "id": 115,
+    "fortune": "末吉",
+    "poem_jp": "芽吹きはまだ土の中",
+    "poem_zh": "新芽仍在泥土中",
+    "explanation": "成果還沒出現，繼續努力。"
+  },
+  {
+    "id": 116,
+    "fortune": "末吉",
+    "poem_jp": "遠回りの道に花あり",
+    "poem_zh": "繞遠路的路上有花",
+    "explanation": "繞路也有收穫，不必著急。"
+  },
+  {
+    "id": 117,
+    "fortune": "末吉",
+    "poem_jp": "渋柿も干せば甘し",
+    "poem_zh": "澀柿曬乾也會變甜",
+    "explanation": "現在的苦澀日後會變成甘甜。"
+  },
+  {
+    "id": 118,
+    "fortune": "末吉",
+    "poem_jp": "曇り空にも日は昇る",
+    "poem_zh": "陰天裡太陽依舊升起",
+    "explanation": "即使看不見，好運仍在。"
+  },
+  {
+    "id": 119,
+    "fortune": "末吉",
+    "poem_jp": "重き荷もいつか下ろす",
+    "poem_zh": "再重的擔子終將放下",
+    "explanation": "困難是暫時的，撐過就好。"
+  },
+  {
+    "id": 120,
+    "fortune": "末吉",
+    "poem_jp": "細き道も歩めば広がる",
+    "poem_zh": "窄路走著走著就變寬",
+    "explanation": "堅持下去會豁然開朗。"
+  },
+  {
+    "id": 121,
+    "fortune": "末吉",
+    "poem_jp": "寒椿は雪の中に咲く",
+    "poem_zh": "寒山茶在雪中綻放",
+    "explanation": "逆境中也能開花，相信自己。"
+  },
+  {
+    "id": 122,
+    "fortune": "末吉",
+    "poem_jp": "霜の朝も昼には溶ける",
+    "poem_zh": "結霜的早晨到中午便融化",
+    "explanation": "問題會隨時間解決。"
+  },
+  {
+    "id": 123,
+    "fortune": "末吉",
+    "poem_jp": "迷い道にも道標あり",
+    "poem_zh": "迷途中也有路標",
+    "explanation": "留意他人的建議，會找到方向。"
+  },
+  {
+    "id": 124,
+    "fortune": "末吉",
+    "poem_jp": "遅咲きの桜も美し",
+    "poem_zh": "晚開的櫻花也美麗",
+    "explanation": "大器晚成，不必和別人比較。"
+  },
+  {
+    "id": 125,
+    "fortune": "末吉",
+    "poem_jp": "船出は風を待ちて",
+    "poem_zh": "出航要等待順風",
+    "explanation": "時機未到，先做準備。"
+  },
+  {
+    "id": 126,
+    "fortune": "末吉",
+    "poem_jp": "冬籠りして力を蓄う",
+    "poem_zh": "冬眠蓄積力量",
+    "explanation": "現在宜守不宜攻，充實自己。"
+  },
+  {
+    "id": 127,
+    "fortune": "末吉",
+    "poem_jp": "苦き薬は身に良し",
+    "poem_zh": "良藥苦口利於身",
+    "explanation": "逆耳的建議值得聽。"
+  },
+  {
+    "id": 128,
+    "fortune": "末吉",
+    "poem_jp": "小雨の後に陽が差す",
+    "poem_zh": "小雨過後陽光灑落",
+    "explanation": "先苦後甘，稍等即可。"
+  },
+  {
+    "id": 129,
+    "fortune": "末吉",
+    "poem_jp": "根を張る木は嵐に強し",
+    "poem_zh": "根深的樹不怕暴風",
+    "explanation": "打好基礎，就不怕變化。"
+  },
+  {
+    "id": 130,
+    "fortune": "末吉",
+    "poem_jp": "蛹は静かに時を待つ",
+    "poem_zh": "蛹靜靜等待時機",
+    "explanation": "蛻變需要時間，別急著破繭。"
+  },
+  {
+    "id": 131,
+    "fortune": "末吉",
+    "poem_jp": "古き井戸も掘れば水出る",
+    "poem_zh": "舊井再挖也會出水",
+    "explanation": "老方法再努力也有成果。"
+  },
+  {
+    "id": 132,
+    "fortune": "末吉",
+    "poem_jp": "月の欠けるも満ちるため",
+    "poem_zh": "月缺是為了再圓",
+    "explanation": "失去是為了更好的得到。"
+  },
+  {
+    "id": 133,
+    "fortune": "末吉",
+    "poem_jp": "暗き夜道に星ひとつ",
+    "poem_zh": "黑夜路上一顆星",
+    "explanation": "希望雖小但確實存在。"
+  },
+  {
+    "id": 134,
+    "fortune": "末吉",
+    "poem_jp": "凍てつく川も春に流る",
+    "poem_zh": "冰封的河到春天便流動",
+    "explanation": "停滯的事情將會再動起來。"
+  },
+  {
+    "id": 135,
+    "fortune": "末吉",
+    "poem_jp": "遅れて届く便りあり",
+    "poem_zh": "有遲來的消息",
+    "explanation": "等待的回音會晚一點到。"
+  },
+  {
+    "id": 136,
+    "fortune": "末吉",
+    "poem_jp": "落ち葉を掃けば道見ゆ",
+    "poem_zh": "掃去落葉便看見路",
+    "explanation": "整理身邊雜事，方向自然清楚。"
+  },
+  {
+    "id": 137,
+    "fortune": "末吉",
+    "poem_jp": "雨宿りして虹を見る",
+    "poem_zh": "避雨時看見彩虹",
+    "explanation": "暫停一下反而有意外收穫。"
+  },
+  {
+    "id": 138,
+    "fortune": "凶",
+    "poem_jp": "嵐の夜は家にこもれ",
+    "poem_zh": "暴風雨的夜晚待在家裡",
+    "explanation": "不宜冒險，謹言慎行。"
+  },
+  {
+    "id": 139,
+    "fortune": "凶",
+    "poem_jp": "崩れた橋は渡るなかれ",
+    "poem_zh": "不要走過崩塌的橋",
+    "explanation": "避開危險的人事物，三思而行。"
+  },
+  {
+    "id": 140,
+    "fortune": "凶",
+    "poem_jp": "落ち葉は風に散る",
+    "poem_zh": "落葉隨風四散",
+    "explanation": "容易失去專注，注意財物。"
+  },
+  {
+    "id": 141,
+    "fortune": "凶",
+    "poem_jp": "霧深くして道見えず",
+    "poem_zh": "霧太濃看不見路",
+    "explanation": "判斷容易出錯，重要決定延後。"
+  },
+  {
+    "id": 142,
+    "fortune": "凶",
+    "poem_jp": "月に叢雲花に風",
+    "poem_zh": "月遇浮雲，花遭風吹",
+    "explanation": "好事多磨，凡事小心。"
+  },
+  {
+    "id": 143,
+    "fortune": "凶",
+    "poem_jp": "急がば回れ",
+    "poem_zh": "欲速則不達",
+    "explanation": "急躁會壞事，走穩妥的路。"
+  },
+  {
+    "id": 144,
+    "fortune": "凶",
+    "poem_jp": "雷鳴りて馬驚く",
+    "poem_zh": "雷鳴驚馬",
+    "explanation": "容易受驚或起衝突，保持冷靜。"
+  },
+  {
+    "id": 145,
+    "fortune": "凶",
+    "poem_jp": "薄氷を踏むがごとし",
+    "poem_zh": "如履薄冰",
+    "explanation": "處境不穩，謹慎小心。"
+  },
+  {
+    "id": 146,
+    "fortune": "凶",
+    "poem_jp": "口は災いの門",
+    "poem_zh": "禍從口出",
+    "explanation": "注意言行，避免爭吵。"
+  },
+  {
+    "id": 147,
+    "fortune": "凶",
+    "poem_jp": "枯れ井戸に水を汲む",
+    "poem_zh": "在枯井裡打水",
+    "explanation": "方向錯誤，換個方法試試。"
+  },
+  {
+    "id": 148,
+    "fortune": "凶",
+    "poem_jp": "蜘蛛の巣に蝶かかる",
+    "poem_zh": "蝴蝶落入蜘蛛網",
+    "explanation": "小心誘惑與陷阱。"
+  },
+  {
+    "id": 149,
+    "fortune": "凶",
+    "poem_jp": "秋の扇は捨てられる",
+    "poem_zh": "秋天的扇子被丟棄",
+    "explanation": "容易被冷落，保持平常心。"
+  },
+  {
+    "id": 150,
+    "fortune": "凶",
+    "poem_jp": "濁り水に影映らず",
+    "poem_zh": "混濁水中照不出影子",
+    "explanation": "心煩意亂，先讓自己靜下來。"
+  },
+  {
+    "id": 151,
+    "fortune": "凶",
+    "poem_jp": "船に穴あり進めず",
+    "poem_zh": "船有破洞無法前進",
+    "explanation": "先修補問題再行動。"
+  },
+  {
+    "id": 152,
+    "fortune": "凶",
+    "poem_jp": "寒風に灯火揺らぐ",
+    "poem_zh": "寒風中燈火搖曳",
+    "explanation": "意志動搖，要堅定信念。"
+  },
+  {
+    "id": 153,
+    "fortune": "凶",
+    "poem_jp": "跡を濁して立ち去る",
+    "poem_zh": "離開時留下爛攤子",
+    "explanation": "做事要有始有終，避免後患。"
+  },
+  {
+    "id": 154,
+    "fortune": "大凶",
+    "poem_jp": "闇夜に烏",
+    "poem_zh": "黑夜中的烏鴉",
+    "explanation": "一切看不清楚，不宜行動，靜待天明。"
+  },
+  {
+    "id": 155,
+    "fortune": "大凶",
+    "poem_jp": "泣き面に蜂",
+    "poem_zh": "哭臉又被蜂叮",
+    "explanation": "禍不單行，萬事小心，多休息。"
+  },
+  {
+    "id": 156,
+    "fortune": "大凶",
+    "poem_jp": "雪崩は音なく来る",
+    "poem_zh": "雪崩無聲而至",
+    "explanation": "小心意外，重要事情要再三確認。"
+  },
+  {
+    "id": 157,
+    "fortune": "大凶",
+    "poem_jp": "根無し草は風に流る",
+    "poem_zh": "無根草隨風漂流",
+    "explanation": "基礎不穩，不要冒險，先穩住腳步。"
+  },
+  {
+    "id": 158,
+    "fortune": "大凶",
+    "poem_jp": "覆水盆に返らず",
+    "poem_zh": "覆水難收",
+    "explanation": "說出口的話收不回，言行務必謹慎。"
+  },
+  {
+    "id": 159,
+    "fortune": "大吉",
+    "poem_jp": "初夢に鷹と茄子",
+    "poem_zh": "初夢夢見老鷹與茄子",
+    "explanation": "新年大吉，所求皆順，福氣滿滿。"
+  },
+  {
+    "id": 160,
+    "fortune": "大吉",
+    "poem_jp": "錦の衣で故郷へ帰る",
+    "poem_zh": "衣錦還鄉",
+    "explanation": "努力成功被肯定，名譽與成就兼得。"
+  },
+  {
+    "id": 161,
+    "fortune": "大吉",
+    "poem_jp": "七色の鯉が池に跳ぬ",
+    "poem_zh": "七彩鯉魚躍出水池",
+    "explanation": "喜事臨門，財運與人緣都極佳。"
+  },
+  {
+    "id": 162,
+    "fortune": "大吉",
+    "poem_jp": "春の光は万物を照らす",
+    "poem_zh": "春光普照萬物",
+    "explanation": "運勢全面上升，諸事皆宜。"
+  },
+  {
+    "id": 163,
+    "fortune": "大吉",
+    "poem_jp": "朝日に向かいて道ひらく",
+    "poem_zh": "面向朝陽道路展開",
+    "explanation": "前途光明，勇往直前必有所成。"
+  },
+  {
+    "id": 164,
+    "fortune": "大吉",
+    "poem_jp": "花嫁の笑みに春来る",
+    "poem_zh": "新娘的笑容帶來春天",
+    "explanation": "戀愛與婚姻運極佳，喜事將近。"
+  },
+  {
+    "id": 165,
+    "fortune": "吉",
+    "poem_jp": "土に還りて花咲かす",
+    "poem_zh": "歸於泥土讓花綻放",
+    "explanation": "付出會以另一種形式回報。"
+  },
+  {
+    "id": 166,
+    "fortune": "吉",
+    "poem_jp": "晴れの日に布団を干す",
+    "poem_zh": "晴天曬棉被",
+    "explanation": "生活舒適，心情愉快，健康運佳。"
+  },
+  {
+    "id": 167,
+    "fortune": "吉",
+    "poem_jp": "笹の葉に願いを結ぶ",
+    "poem_zh": "在竹葉上繫上願望",
+    "explanation": "心願清楚，就會慢慢實現。"
+  },
+  {
+    "id": 168,
+    "fortune": "吉",
+    "poem_jp": "祭り囃子が遠く聞こゆ",
+    "poem_zh": "遠處傳來祭典的伴奏",
+    "explanation": "熱鬧的好事將近，多與人交流。"
+  },
+  {
+    "id": 169,
+    "fortune": "吉",
+    "poem_jp": "川面に映る桜並木",
+    "poem_zh": "河面倒映的櫻花樹",
+    "explanation": "美好的事物會加倍出現。"
+  },
+  {
+    "id": 170,
+    "fortune": "吉",
+    "poem_jp": "湯けむりに疲れ癒ゆ",
+    "poem_zh": "溫泉熱氣療癒疲憊",
+    "explanation": "適合休養，身心恢復後運勢更好。"
+  },
+  {
+    "id": 171,
+    "fortune": "吉",
+    "poem_jp": "いろはを習う子の声",
+    "poem_zh": "學習字母歌的孩子聲音",
+    "explanation": "學習運佳，從基礎開始事事順利。"
+  },
+  {
+    "id": 172,
+    "fortune": "吉",
+    "poem_jp": "窓辺の鉢に花ひらく",
+    "poem_zh": "窗邊盆栽開花",
+    "explanation": "用心照顧的事物有了回報。"
+  },
+  {
+    "id": 173,
+    "fortune": "中吉",
+    "poem_jp": "稲刈りの後の休み",
+    "poem_zh": "收割後的休息",
+    "explanation": "完成一件事後適合好好休息。"
+  },
+  {
+    "id": 174,
+    "fortune": "中吉",
+    "poem_jp": "石段を一段ずつ登る",
+    "poem_zh": "一階一階爬上石階",
+    "explanation": "按部就班，自然到達目標。"
+  },
+  {
+    "id": 175,
+    "fortune": "中吉",
+    "poem_jp": "水車はゆっくり回る",
+    "poem_zh": "水車慢慢轉動",
+    "explanation": "穩定運轉，細水長流的好運。"
+  },
+  {
+    "id": 176,
+    "fortune": "中吉",
+    "poem_jp": "朝市に声が飛び交う",
+    "poem_zh": "早市裡叫賣聲此起彼落",
+    "explanation": "商業運佳，交易有利。"
+  },
+  {
+    "id": 177,
+    "fortune": "中吉",
+    "poem_jp": "鳥居をくぐりて心清し",
+    "poem_zh": "穿過鳥居心情清明",
+    "explanation": "重整心情後運勢提升。"
+  },
+  {
+    "id": 178,
+    "fortune": "中吉",
+    "poem_jp": "星降る夜に約束す",
+    "poem_zh": "在星光滿天的夜晚約定",
+    "explanation": "承諾會被實現，信任加深。"
+  },
+  {
+    "id": 179,
+    "fortune": "小吉",
+    "poem_jp": "ふと見上げた空に鳥",
+    "poem_zh": "偶然抬頭看見天上的鳥",
+    "explanation": "放慢腳步會發現小驚喜。"
+  },
+  {
+    "id": 180,
+    "fortune": "小吉",
+    "poem_jp": "古本に挟まれた栞",
+    "poem_zh": "舊書中夾著的書籤",
+    "explanation": "舊東西帶來新靈感。"
+  },
+  {
+    "id": 181,
+    "fortune": "小吉",
+    "poem_jp": "おにぎりひとつの温もり",
+    "poem_zh": "一顆飯糰的溫暖",
+    "explanation": "平凡的關心最珍貴。"
+  },
+  {
+    "id": 182,
+    "fortune": "小吉",
+    "poem_jp": "足湯で語らう午後",
+    "poem_zh": "在足湯邊閒聊的午後",
+    "explanation": "輕鬆交流，人際關係變好。"
+  },
+  {
+    "id": 183,
+    "fortune": "小吉",
+    "poem_jp": "道端の地蔵に手を合わす",
+    "poem_zh": "在路邊地藏前合掌",
+    "explanation": "保持感恩之心，平安順利。"
+  },
+  {
+    "id": 184,
+    "fortune": "小吉",
+    "poem_jp": "ラムネの瓶に夏の音",
+    "poem_zh": "彈珠汽水瓶裡的夏日聲響",
+    "explanation": "小小樂趣讓運勢變好。"
+  },
+  {
+    "id": 185,
+    "fortune": "末吉",
+    "poem_jp": "峠を越えれば下り坂",
+    "poem_zh": "越過山口便是下坡",
+    "explanation": "最辛苦的時候快過去了。"
+  },
+  {
+    "id": 186,
+    "fortune": "末吉",
+    "poem_jp": "冬の蛙は土に眠る",
+    "poem_zh": "冬天的青蛙在土中沉睡",
+    "explanation": "現在適合休息，等待時機。"
+  },
+  {
+    "id": 187,
+    "fortune": "末吉",
+    "poem_jp": "傷ついた羽もいつか癒ゆ",
+    "poem_zh": "受傷的翅膀終會痊癒",
+    "explanation": "給自己時間恢復，不要勉強。"
+  },
+  {
+    "id": 188,
+    "fortune": "末吉",
+    "poem_jp": "錆びた鍵も油で回る",
+    "poem_zh": "生鏽的鑰匙加油就能轉",
+    "explanation": "稍微調整，卡住的事情就能解開。"
+  },
+  {
+    "id": 189,
+    "fortune": "末吉",
+    "poem_jp": "灯台の光は遠し",
+    "poem_zh": "燈塔的光還很遠",
+    "explanation": "目標還遠，但方向是對的。"
+  },
+  {
+    "id": 190,
+    "fortune": "凶",
+    "poem_jp": "逆風に帆を張るなかれ",
+    "poem_zh": "逆風時別揚帆",
+    "explanation": "時機不對，先觀望。"
+  },
+  {
+    "id": 191,
+    "fortune": "凶",
+    "poem_jp": "借りた傘を返し忘る",
+    "poem_zh": "忘了歸還借來的傘",
+    "explanation": "小疏忽會帶來麻煩，注意細節。"
+  },
+  {
+    "id": 192,
+    "fortune": "凶",
+    "poem_jp": "二兎を追う者は一兎をも得ず",
+    "poem_zh": "追二兔者不得一兔",
+    "explanation": "貪多嚼不爛，專注一件事。"
+  },
+  {
+    "id": 193,
+    "fortune": "凶",
+    "poem_jp": "沈む夕日に影長し",
+    "poem_zh": "夕陽西沉，影子拉長",
+    "explanation": "運勢低迷，早點休息，養精蓄銳。"
+  },
+  {
+    "id": 194,
+    "fortune": "大凶",
+    "poem_jp": "井の中の蛙は海を知らず",
+    "poem_zh": "井底之蛙不知大海",
+    "explanation": "容易判斷錯誤，多聽聽別人的意見。"
+  },
+  {
+    "id": 195,
+    "fortune": "大凶",
+    "poem_jp": "嵐の海に小舟ひとつ",
+    "poem_zh": "暴風雨的海上一葉小舟",
+    "explanation": "處境艱難，不宜冒險，求助他人。"
+  },
+  {
+    "id": 196,
+    "fortune": "大吉",
+    "poem_jp": "龍は雲を得て天に昇る",
+    "poem_zh": "龍得雲而升天",
+    "explanation": "得到助力後一飛沖天，大事可成。"
+  },
+  {
+    "id": 197,
+    "fortune": "吉",
+    "poem_jp": "麦の穂は風にそよぐ",
+    "poem_zh": "麥穗隨風搖曳",
+    "explanation": "柔軟應對，事事順利。"
+  },
+  {
+    "id": 198,
+    "fortune": "中吉",
+    "poem_jp": "提灯の灯は夜道を守る",
+    "poem_zh": "燈籠的光守護夜路",
+    "explanation": "有人默默守護你，安心前進。"
+  },
+  {
+    "id": 199,
+    "fortune": "小吉",
+    "poem_jp": "軒下に干し柿揺れる",
+    "poem_zh": "屋簷下柿餅搖晃",
+    "explanation": "耐心等待，甜美成果將至。"
+  },
+  {
+    "id": 200,
+    "fortune": "末吉",
+    "poem_jp": "夜霧の後に朝が来る",
+    "poem_zh": "夜霧之後早晨到來",
+    "explanation": "迷惘只是一時，清晨終會來到。"
   }
 ]
