@@ -5,8 +5,7 @@
 ### 第一次設定
 1. 在 GitHub 頁面按 **Code → Download ZIP**，解壓縮到**英文路徑**，例如 `C:\discord-bot`（路徑有中文的話，開機自動啟動可能會失敗）。
 2. 把 `config.example.json` 複製一份並改名為 `config.json`，用記事本打開，填入 Bot Token 跟回報頻道 ID。`config.json` 不會被上傳到 GitHub。
-3. 安裝套件：在資料夾中開啟命令視窗，執行 `py -m pip install -r requirements.txt`。
-4. 雙擊 `start_minimized.vbs`，bot 會在最小化的視窗中啟動，工作列上會出現「Discord Bot」。
+3. 雙擊 `start_minimized.vbs`，bot 會在最小化的視窗中啟動，工作列上會出現「Discord Bot」。第一次啟動時會自動在資料夾裡建立 `.venv`，並安裝需要的套件，這些套件和電腦上其他程式（例如 open-webui）的套件是分開的，不會互相影響。
 
 ### 開機自動啟動
 - 雙擊 `install_autostart.bat`，之後每次登入 Windows，bot 都會自動以最小化的方式啟動。
