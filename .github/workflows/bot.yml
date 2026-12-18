@@ -32,7 +32,7 @@ jobs:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
           REPORT_CHANNEL_ID: ${{ vars.REPORT_CHANNEL_ID }}
         # GitHub 單次最多 6 小時，所以 5h50m 後主動結束，留時間存檔
-        run: timeout 21000 python main.py || true
+        run: timeout 21000 python main.py || [ $? -eq 124 ]   # 124 = 時間到正常結束，其他錯誤會顯示為失敗
 
       - name: Save loyalty.json back to repo
         if: always()
