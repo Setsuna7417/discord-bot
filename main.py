@@ -10,6 +10,7 @@ Discord Bot
 請先修改 config.json，填入新的 Bot Token 與回報頻道 ID。
 """
 
+import io
 import json
 import os
 import random
@@ -20,6 +21,7 @@ from datetime import datetime, timedelta
 import discord
 from discord.ext import commands
 import pytz
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "config.json"
@@ -53,6 +55,9 @@ config = load_json(CONFIG_FILE, {})
 # 優先讀取環境變數（GitHub Secrets），沒有才讀 config.json
 TOKEN = (os.environ.get("DISCORD_TOKEN") or config.get("token", "")).strip()
 REPORT_CHANNEL_ID = int(os.environ.get("REPORT_CHANNEL_ID") or config.get("report_channel_id", 0) or 0)
+# 歡迎 / 離開訊息的頻道（離開頻道沒填就用歡迎頻道）
+WELCOME_CHANNEL_ID = int(os.environ.get("WELCOME_CHANNEL_ID") or config.get("welcome_channel_id", 0) or 0)
+LEAVE_CHANNEL_ID = int(os.environ.get("LEAVE_CHANNEL_ID") or config.get("leave_channel_id", 0) or 0) or WELCOME_CHANNEL_ID
 
 if not TOKEN or TOKEN == "請填入新的 Bot Token":
     raise RuntimeError("找不到 Bot Token：請設定 DISCORD_TOKEN 環境變數（GitHub Secret），或在 config.json 填入。")
@@ -151,6 +156,104 @@ async def on_voice_state_update(member, before, after):
 
             durations[old_channel_id].clear()
             join_times[old_channel_id].clear()
+
+
+# ===== 歡迎 / 離開訊息 =====
+
+FONT_CANDIDATES = [
+    "C:/Windows/Fonts/msjh.ttc",      # 微軟正黑體（中日文都能顯示）
+    "C:/Windows/Fonts/msjhbd.ttc",
+    "C:/Windows/Fonts/meiryo.ttc",
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+]
+
+
+def load_font(size):
+    for path in FONT_CANDIDATES:
+        if os.path.exists(path):
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                continue
+    return ImageFont.load_default()
+
+
+def make_welcome_card(avatar_bytes, name, member_no):
+    """產生黑底、圓形頭像、白框的歡迎圖。"""
+    width, height = 1000, 440
+    card = Image.new("RGB", (width, height), (10, 10, 12))
+    draw = ImageDraw.Draw(card)
+
+    size = 220
+    avatar = Image.open(io.BytesIO(avatar_bytes)).convert("RGBA")
+    avatar = ImageOps.fit(avatar, (size, size))
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size, size), fill=255)
+    ax, ay = (width - size) // 2, 40
+    ring = 8
+    draw.ellipse((ax - ring, ay - ring, ax + size + ring, ay + size + ring), fill=(255, 255, 255))
+    card.paste(avatar, (ax, ay), mask)
+
+    title = "{} just joined the server".format(name)
+    font_title = load_font(40)
+    while draw.textlength(title, font=font_title) > width - 60 and font_title.size > 20:
+        font_title = load_font(font_title.size - 2)
+    draw.text((width // 2, 320), title, font=font_title, fill=(255, 255, 255), anchor="mm")
+    draw.text((width // 2, 375), "Member #{}".format(member_no), font=load_font(28),
+              fill=(170, 170, 170), anchor="mm")
+
+    buf = io.BytesIO()
+    card.save(buf, "PNG")
+    buf.seek(0)
+    return buf
+
+
+async def get_channel_safe(channel_id):
+    if not channel_id:
+        return None
+    channel = bot.get_channel(channel_id)
+    if channel is None:
+        try:
+            channel = await bot.fetch_channel(channel_id)
+        except (discord.NotFound, discord.Forbidden, discord.HTTPException):
+            channel = None
+    return channel
+
+
+@bot.event
+async def on_member_join(member):
+    channel = await get_channel_safe(WELCOME_CHANNEL_ID)
+    if channel is None:
+        print("找不到歡迎頻道，請檢查 config.json 的 welcome_channel_id。")
+        return
+    text = "よろしく {}, いらっしゃいませ **{}**!".format(member.mention, member.guild.name)
+    try:
+        avatar_bytes = await member.display_avatar.replace(size=256, format="png").read()
+        card = make_welcome_card(avatar_bytes, member.name, member.guild.member_count)
+        await channel.send(text, file=discord.File(card, filename="welcome.png"))
+    except Exception as exc:  # 圖片失敗時至少送出文字
+        print("歡迎圖產生失敗：{}".format(exc))
+        await channel.send(text)
+
+
+@bot.event
+async def on_member_remove(member):
+    channel = await get_channel_safe(LEAVE_CHANNEL_ID)
+    if channel is None:
+        print("找不到離開頻道，請檢查 config.json 的 leave_channel_id。")
+        return
+    await channel.send("**{}** 夸走囉~".format(member.display_name))
+
+
+@bot.command(name="測試歡迎")
+@commands.has_permissions(administrator=True)
+async def test_welcome(ctx):
+    """管理員用：用自己的帳號預覽歡迎與離開訊息。"""
+    await on_member_join(ctx.author)
+    await on_member_remove(ctx.author)
 
 
 @bot.command(name="侍寢")

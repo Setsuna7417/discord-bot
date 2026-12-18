@@ -1,4 +1,6 @@
 {
   "token": "請填入新的 Bot Token",
-  "report_channel_id": 1390831968517881856
+  "report_channel_id": 1390831968517881856,
+  "welcome_channel_id": 0,
+  "leave_channel_id": 0
 }
