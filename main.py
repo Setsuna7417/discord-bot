@@ -18,8 +18,9 @@ from pathlib import Path
 from collections import defaultdict
 from datetime import datetime, timedelta
 
+import aiohttp
 import discord
-from discord.ext import commands
+from discord.ext import commands, tasks
 import pytz
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -27,6 +28,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "config.json"
 LOYALTY_FILE = BASE_DIR / "loyalty.json"
 OMIKUJI_FILE = BASE_DIR / "omikuji.json"
+STREAMERS_FILE = BASE_DIR / "streamers.json"
 
 TAIWAN_TZ = pytz.timezone("Asia/Taipei")
 
@@ -58,6 +60,12 @@ REPORT_CHANNEL_ID = int(os.environ.get("REPORT_CHANNEL_ID") or config.get("repor
 # 歡迎 / 離開訊息的頻道（離開頻道沒填就用歡迎頻道）
 WELCOME_CHANNEL_ID = int(os.environ.get("WELCOME_CHANNEL_ID") or config.get("welcome_channel_id", 0) or 0)
 LEAVE_CHANNEL_ID = int(os.environ.get("LEAVE_CHANNEL_ID") or config.get("leave_channel_id", 0) or 0) or WELCOME_CHANNEL_ID
+# Twitch 開台通知
+TWITCH_CLIENT_ID = (os.environ.get("TWITCH_CLIENT_ID") or config.get("twitch_client_id", "")).strip()
+TWITCH_CLIENT_SECRET = (os.environ.get("TWITCH_CLIENT_SECRET") or config.get("twitch_client_secret", "")).strip()
+TWITCH_ADMIN_CHANNEL_ID = int(os.environ.get("TWITCH_ADMIN_CHANNEL_ID") or config.get("twitch_admin_channel_id", 0) or 0)
+TWITCH_NOTIFY_CHANNEL_ID = int(os.environ.get("TWITCH_NOTIFY_CHANNEL_ID") or config.get("twitch_notify_channel_id", 0) or 0)
+TWITCH_ENABLED = bool(TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET and TWITCH_NOTIFY_CHANNEL_ID)
 
 if not TOKEN or TOKEN == "請填入新的 Bot Token":
     raise RuntimeError("找不到 Bot Token：請設定 DISCORD_TOKEN 環境變數（GitHub Secret），或在 config.json 填入。")
@@ -90,6 +98,11 @@ def save_loyalty():
 @bot.event
 async def on_ready():
     print("已登入：{}".format(bot.user))
+    if TWITCH_ENABLED and not twitch_check.is_running():
+        twitch_check.start()
+        print("Twitch 開台通知已啟動，追蹤 {} 位主播".format(len(streamers_data["streamers"])))
+    elif not TWITCH_ENABLED:
+        print("Twitch 開台通知未啟用（config.json 未填 twitch_client_id / twitch_client_secret / twitch_notify_channel_id）")
     print("台灣時間：{}".format(taiwan_now().strftime("%Y/%m/%d %H:%M:%S")))
 
 
@@ -254,6 +267,155 @@ async def test_welcome(ctx):
     """管理員用：用自己的帳號預覽歡迎與離開訊息。"""
     await on_member_join(ctx.author)
     await on_member_remove(ctx.author)
+
+
+# ===== Twitch 開台通知 =====
+
+# streamers: 追蹤的主播帳號（小寫）；notified: 已通知過的直播 ID，避免重開 bot 時重複通知
+streamers_data = load_json(STREAMERS_FILE, {"streamers": [], "notified": {}})
+streamers_data.setdefault("streamers", [])
+streamers_data.setdefault("notified", {})
+twitch_token = {"value": "", "expires": 0.0}
+
+
+def save_streamers():
+    save_json(STREAMERS_FILE, streamers_data)
+
+
+async def twitch_get(session, path, params):
+    """呼叫 Twitch Helix API，必要時自動取得 / 更新 App Access Token。"""
+    import time
+    for attempt in range(2):
+        if not twitch_token["value"] or time.time() > twitch_token["expires"]:
+            async with session.post("https://id.twitch.tv/oauth2/token", params={
+                "client_id": TWITCH_CLIENT_ID,
+                "client_secret": TWITCH_CLIENT_SECRET,
+                "grant_type": "client_credentials",
+            }) as resp:
+                data = await resp.json()
+                if resp.status != 200:
+                    raise RuntimeError("Twitch 驗證失敗，請檢查 Client ID / Secret：{}".format(data))
+                twitch_token["value"] = data["access_token"]
+                twitch_token["expires"] = time.time() + data.get("expires_in", 3600) - 300
+        headers = {"Client-Id": TWITCH_CLIENT_ID, "Authorization": "Bearer " + twitch_token["value"]}
+        async with session.get("https://api.twitch.tv/helix/" + path, params=params, headers=headers) as resp:
+            if resp.status == 401 and attempt == 0:
+                twitch_token["value"] = ""
+                continue
+            resp.raise_for_status()
+            return (await resp.json()).get("data", [])
+    return []
+
+
+@tasks.loop(seconds=60)
+async def twitch_check():
+    logins = streamers_data["streamers"]
+    if not logins:
+        return
+    channel = await get_channel_safe(TWITCH_NOTIFY_CHANNEL_ID)
+    if channel is None:
+        print("找不到 Twitch 通知頻道，請檢查 twitch_notify_channel_id。")
+        return
+    try:
+        async with aiohttp.ClientSession() as session:
+            live = []
+            for i in range(0, len(logins), 100):
+                params = [("user_login", name) for name in logins[i:i + 100]]
+                live += await twitch_get(session, "streams", params)
+    except Exception as exc:
+        print("Twitch 查詢失敗：{}".format(exc))
+        return
+
+    live_now = {}
+    for stream in live:
+        login = stream["user_login"].lower()
+        live_now[login] = stream["id"]
+        if streamers_data["notified"].get(login) == stream["id"]:
+            continue  # 這場已經通知過
+        url = "https://www.twitch.tv/" + login
+        embed = discord.Embed(title=stream.get("title") or "（無標題）", url=url, color=0x9146FF)
+        embed.set_author(name="{} 開台囉！".format(stream["user_name"]), url=url)
+        embed.add_field(name="遊戲", value=stream.get("game_name") or "未設定", inline=True)
+        embed.add_field(name="觀眾", value=str(stream.get("viewer_count", 0)), inline=True)
+        thumb = stream.get("thumbnail_url", "").replace("{width}", "640").replace("{height}", "360")
+        if thumb:
+            embed.set_image(url="{}?t={}".format(thumb, int(taiwan_now().timestamp())))
+        embed.set_footer(text=taiwan_now().strftime("%Y/%m/%d %H:%M 台灣時間"))
+        await channel.send("🔴 **{}** 正在直播！ {}".format(stream["user_name"], url), embed=embed)
+        streamers_data["notified"][login] = stream["id"]
+
+    # 已下播的主播清掉紀錄，下次開台才會再通知
+    for login in list(streamers_data["notified"]):
+        if login not in live_now:
+            del streamers_data["notified"][login]
+    save_streamers()
+
+
+def in_admin_channel():
+    async def predicate(ctx):
+        return ctx.channel.id == TWITCH_ADMIN_CHANNEL_ID
+    return commands.check(predicate)
+
+
+@bot.command(name="主播新增")
+@in_admin_channel()
+async def streamer_add(ctx, login: str):
+    login = login.strip().lower().rstrip("/").split("/")[-1]  # 也接受貼整個網址
+    if not TWITCH_ENABLED:
+        await ctx.send("Twitch 通知尚未設定，請先在 config.json 填入 Twitch 的 Client ID / Secret 與通知頻道。")
+        return
+    if login in streamers_data["streamers"]:
+        await ctx.send("**{}** 已經在推薦清單裡了。".format(login))
+        return
+    try:
+        async with aiohttp.ClientSession() as session:
+            users = await twitch_get(session, "users", [("login", login)])
+    except Exception as exc:
+        await ctx.send("查詢 Twitch 失敗：{}".format(exc))
+        return
+    if not users:
+        await ctx.send("找不到 Twitch 帳號 **{}**，請確認拼字（是網址最後那段）。".format(login))
+        return
+    streamers_data["streamers"].append(login)
+    save_streamers()
+    await ctx.send("✅ 已新增 **{}**（{}），開台時會通知。".format(users[0]["display_name"], login))
+
+
+@bot.command(name="主播刪除")
+@in_admin_channel()
+async def streamer_remove(ctx, login: str):
+    login = login.strip().lower().rstrip("/").split("/")[-1]
+    if login not in streamers_data["streamers"]:
+        await ctx.send("清單裡沒有 **{}**。".format(login))
+        return
+    streamers_data["streamers"].remove(login)
+    streamers_data["notified"].pop(login, None)
+    save_streamers()
+    await ctx.send("🗑️ 已刪除 **{}**。".format(login))
+
+
+@bot.command(name="主播列表")
+@in_admin_channel()
+async def streamer_list(ctx):
+    names = streamers_data["streamers"]
+    if not names:
+        await ctx.send("目前沒有推薦的主播。用 `!主播新增 帳號` 新增。")
+        return
+    lines = ["{}. [{}](https://www.twitch.tv/{})".format(i + 1, n, n) for i, n in enumerate(names)]
+    embed = discord.Embed(title="📺 推薦主播（{} 位）".format(len(names)), description="\n".join(lines), color=0x9146FF)
+    await ctx.send(embed=embed)
+
+
+@bot.event
+async def on_command_error(ctx, error):
+    if isinstance(error, commands.CheckFailure):
+        return  # 不在管理員頻道，或不是管理員：不回應
+    if isinstance(error, commands.MissingRequiredArgument):
+        await ctx.send("用法：`!{} 帳號`".format(ctx.command.name))
+        return
+    if isinstance(error, commands.CommandNotFound):
+        return
+    raise error
 
 
 @bot.command(name="侍寢")

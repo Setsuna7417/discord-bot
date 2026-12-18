@@ -25,6 +25,22 @@
 - 管理員可以輸入 `!測試歡迎` 預覽這兩則訊息。
 - 需要在 Discord Developer Portal 開啟 **Server Members Intent**。bot 在頻道裡要有「傳送訊息」和「附加檔案」權限。
 
+### Twitch 推薦主播開台通知
+1. 到 https://dev.twitch.tv/console 用 Twitch 帳號登入（帳號需要先開啟兩步驟驗證）→ **Register Your Application**：
+   - Name：隨便取，例如 `my-discord-bot-notify`
+   - OAuth Redirect URLs：`http://localhost`
+   - Category：Chat Bot，Client Type：Confidential
+2. 建立後點 **Manage**，複製 **Client ID**；按 **New Secret** 產生並複製 **Client Secret**。
+3. 填進 `config.json`：
+   - `twitch_client_id`、`twitch_client_secret`
+   - `twitch_admin_channel_id`：管理員頻道 ID（只有在這個頻道打的指令有效）
+   - `twitch_notify_channel_id`：開台通知要發到的頻道 ID
+4. 在管理員頻道使用：
+   - `!主播新增 帳號`（帳號就是網址 twitch.tv/ 後面那段，也可以直接貼整個網址）
+   - `!主播刪除 帳號`
+   - `!主播列表`
+- 每 60 秒檢查一次，同一場直播只會通知一次。清單存在 `streamers.json`。
+
 ### 其他
 - bot 當掉或斷線時，15 秒後會自動重新啟動。
 - 侍寢時數存在資料夾裡的 `loyalty.json`。
