@@ -309,6 +309,13 @@ async def twitch_get(session, path, params):
 
 @tasks.loop(seconds=60)
 async def twitch_check():
+    try:
+        await _twitch_check()
+    except Exception as exc:  # 任何錯誤都不讓檢查迴圈停掉
+        print("Twitch 檢查發生錯誤（下一分鐘會再試）：{!r}".format(exc))
+
+
+async def _twitch_check():
     logins = streamers_data["streamers"]
     if not logins:
         return
@@ -341,7 +348,14 @@ async def twitch_check():
         if thumb:
             embed.set_image(url="{}?t={}".format(thumb, int(taiwan_now().timestamp())))
         embed.set_footer(text=taiwan_now().strftime("%Y/%m/%d %H:%M 台灣時間"))
-        await channel.send("🔴 **{}** 正在直播！ {}".format(stream["user_name"], url), embed=embed)
+        try:
+            await channel.send("🔴 **{}** 正在直播！ {}".format(stream["user_name"], url), embed=embed)
+        except discord.Forbidden:
+            print("無法在 Twitch 通知頻道發訊息：bot 缺少「檢視頻道 / 傳送訊息 / 嵌入連結」權限。下一分鐘會再試。")
+            continue
+        except discord.HTTPException as exc:
+            print("Twitch 通知發送失敗（下一分鐘會再試）：{}".format(exc))
+            continue
         streamers_data["notified"][login] = stream["id"]
 
     # 已下播的主播清掉紀錄，下次開台才會再通知
