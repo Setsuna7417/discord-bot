@@ -268,11 +268,35 @@ async def on_member_remove(member):
 
 
 @bot.command(name="測試歡迎")
-@commands.has_permissions(administrator=True)
 async def test_welcome(ctx):
-    """管理員用：用自己的帳號預覽歡迎與離開訊息。"""
-    await on_member_join(ctx.author)
-    await on_member_remove(ctx.author)
+    """管理員用：用自己的帳號預覽歡迎與離開訊息；有問題會直接回覆原因。"""
+    if not ctx.author.guild_permissions.administrator:
+        await ctx.send("`!測試歡迎` 只有管理員能使用。")
+        return
+    problems = []
+    for label, key, channel_id in (("歡迎", "welcome_channel_id", WELCOME_CHANNEL_ID),
+                                   ("離開", "leave_channel_id", LEAVE_CHANNEL_ID)):
+        channel = await get_channel_safe(channel_id)
+        if channel is None:
+            problems.append("找不到{}頻道（config.json 的 `{}` 是 `{}`），請確認 ID 是否正確、bot 看得到這個頻道。".format(
+                label, key, channel_id))
+            continue
+        perms = channel.permissions_for(ctx.guild.me)
+        missing = [name for name, ok in (("檢視頻道", perms.view_channel), ("傳送訊息", perms.send_messages),
+                                         ("附加檔案", perms.attach_files)) if not ok]
+        if missing:
+            problems.append("bot 在{}頻道 {} 缺少權限：{}".format(label, channel.mention, "、".join(missing)))
+    if problems:
+        await ctx.send("⚠️ 歡迎訊息無法發送：\n" + "\n".join(problems))
+        return
+    try:
+        await on_member_join(ctx.author)
+        await on_member_remove(ctx.author)
+    except Exception as exc:
+        await ctx.send("⚠️ 歡迎訊息發送失敗：{!r}".format(exc))
+        raise
+    if ctx.channel.id not in (WELCOME_CHANNEL_ID, LEAVE_CHANNEL_ID):
+        await ctx.send("✅ 已送出測試訊息到 <#{}>。".format(WELCOME_CHANNEL_ID))
 
 
 # ===== Twitch 開台通知 =====
