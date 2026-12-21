@@ -2,9 +2,9 @@
 """
 Discord Bot
 功能：
-- 語音頻道侍寢時長統計（台灣時間 UTC+8）
-- 個人累計時長：!侍寢
-- 時長排行榜：!侍寢排行
+- 語音頻道時長統計（台灣時間 UTC+8）
+- 個人累計時長：!語音
+- 時長排行榜：!語音排行
 - 日本詩句抽籤：!抽籤 / !omikuji / !おみくじ
 - 關係系統：!告白 / !摯友 / !閨蜜 / !宿敵 / !關係 / !關係卡 / !親密度排行
 
@@ -67,6 +67,8 @@ TWITCH_CLIENT_ID = (os.environ.get("TWITCH_CLIENT_ID") or config.get("twitch_cli
 TWITCH_CLIENT_SECRET = (os.environ.get("TWITCH_CLIENT_SECRET") or config.get("twitch_client_secret", "")).strip()
 TWITCH_ADMIN_CHANNEL_ID = int(os.environ.get("TWITCH_ADMIN_CHANNEL_ID") or config.get("twitch_admin_channel_id", 0) or 0)
 TWITCH_NOTIFY_CHANNEL_ID = int(os.environ.get("TWITCH_NOTIFY_CHANNEL_ID") or config.get("twitch_notify_channel_id", 0) or 0)
+# 關係指令可以使用的頻道（空的話所有頻道都能用）
+RELATION_CHANNEL_IDS = [int(c) for c in config.get("relation_channel_ids", []) if int(c)]
 TWITCH_ENABLED = bool(TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET and TWITCH_NOTIFY_CHANNEL_ID)
 
 if not TOKEN or TOKEN == "請填入新的 Bot Token":
@@ -142,11 +144,11 @@ async def on_voice_state_update(member, before, after):
             start_time = voice_sessions.pop(old_channel_id)
             total_duration = now - start_time
 
-            embed = discord.Embed(title="📌 侍寢結束", color=0x5DADE2)
+            embed = discord.Embed(title="📌 語音結束", color=0x5DADE2)
             embed.add_field(name="語音頻道", value=before.channel.name, inline=False)
             embed.add_field(name="開始時間", value=start_time.strftime("%Y/%m/%d %H:%M:%S"), inline=True)
             embed.add_field(name="結束時間", value=now.strftime("%Y/%m/%d %H:%M:%S"), inline=True)
-            embed.add_field(name="總侍寢時長", value=str(total_duration).split(".")[0], inline=False)
+            embed.add_field(name="總語音時長", value=str(total_duration).split(".")[0], inline=False)
 
             lines = []
             for user_id, elapsed in durations[old_channel_id].items():
@@ -436,10 +438,8 @@ RELATION_TYPES = {
 REQUEST_TIMEOUT = 600          # 邀請有效時間（秒）
 INTIMACY_PER_MINUTE = 1        # 一起在語音每分鐘加的親密度
 
-# channels：可以使用關係指令的頻道（空的話所有頻道都能用）
 # relations：[{"type", "a", "b", "since", "intimacy"}]；宿敵的 a 是宣告的人
-relations_data = load_json(RELATIONS_FILE, {"channels": [], "relations": []})
-relations_data.setdefault("channels", [])
+relations_data = load_json(RELATIONS_FILE, {"relations": []})
 relations_data.setdefault("relations", [])
 pending_requests = set()       # 等待回覆中的配對，避免重複邀請
 
@@ -516,8 +516,7 @@ def add_relation(rtype, a, b):
 
 def in_relation_channel():
     async def predicate(ctx):
-        channels = relations_data["channels"]
-        return not channels or ctx.channel.id in channels
+        return not RELATION_CHANNEL_IDS or ctx.channel.id in RELATION_CHANNEL_IDS
     return commands.check(predicate)
 
 
@@ -776,25 +775,6 @@ async def rel_leaderboard(ctx):
     await ctx.send(embed=embed)
 
 
-@bot.command(name="關係頻道")
-@commands.has_permissions(administrator=True)
-async def rel_channel_toggle(ctx):
-    """管理員用：在某個頻道輸入，就會開啟 / 關閉該頻道的關係指令。"""
-    channels = relations_data["channels"]
-    if ctx.channel.id in channels:
-        channels.remove(ctx.channel.id)
-        text = "已關閉這個頻道的關係指令。"
-    else:
-        channels.append(ctx.channel.id)
-        text = "✅ 已開啟這個頻道的關係指令。"
-    save_relations()
-    if channels:
-        text += "\n目前可以使用的頻道：" + "、".join("<#{}>".format(c) for c in channels)
-    else:
-        text += "\n目前沒有指定頻道，所有頻道都能使用關係指令。"
-    await ctx.send(text)
-
-
 @tasks.loop(minutes=1)
 async def voice_intimacy_tick():
     """每分鐘檢查語音頻道：有關係的兩人在同一個頻道就加親密度（拒聽、AFK 頻道不算）。"""
@@ -836,19 +816,19 @@ async def on_command_error(ctx, error):
     raise error
 
 
-@bot.command(name="侍寢")
+@bot.command(name="語音")
 async def loyalty(ctx, member: discord.Member = None):
     member = member or ctx.author
     seconds = loyalty_data.get(str(member.id), 0)
     hours, remainder = divmod(int(seconds), 3600)
     minutes, _ = divmod(remainder, 60)
-    await ctx.send("{} 的侍寢總時長：{} 小時 {} 分".format(member.mention, hours, minutes))
+    await ctx.send("{} 的語音總時長：{} 小時 {} 分".format(member.mention, hours, minutes))
 
 
-@bot.command(name="侍寢排行")
+@bot.command(name="語音排行")
 async def loyalty_leaderboard(ctx):
     if not loyalty_data:
-        await ctx.send("目前沒有任何侍寢紀錄。")
+        await ctx.send("目前沒有任何語音紀錄。")
         return
 
     sorted_data = sorted(loyalty_data.items(), key=lambda item: item[1], reverse=True)
@@ -868,7 +848,7 @@ async def loyalty_leaderboard(ctx):
             break
 
     embed = discord.Embed(
-        title="📈 侍寢排行榜（前 10 名）",
+        title="📈 語音排行榜（前 10 名）",
         description="\n".join(lines) if lines else "無有效紀錄",
         color=0x5DADE2
     )

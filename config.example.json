@@ -6,5 +6,6 @@
   "twitch_client_id": "",
   "twitch_client_secret": "",
   "twitch_admin_channel_id": 0,
-  "twitch_notify_channel_id": 0
+  "twitch_notify_channel_id": 0,
+  "relation_channel_ids": []
 }
